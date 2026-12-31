@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — With My Fiancé</title>
+  <style>
+    :root {
+      --bg-dark: #070b1a;
+      --bg-mid: #101733;
+      --gold: #f5d076;
+      --gold-deep: #c99733;
+      --rose: #f4a4b8;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text: #f8f5f0;
+      --muted: #c7c3d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: radial-gradient(circle at top center, #1b2247 0%, var(--bg-mid) 40%, var(--bg-dark) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Fullscreen Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Subtle floating background stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 140px 80px, var(--gold), transparent),
+        radial-gradient(1.5px 1.5px at 260px 150px, var(--rose), transparent),
+        radial-gradient(2px 2px at 90px 210px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 310px 40px, var(--gold), transparent);
+      background-size: 350px 250px;
+      opacity: 0.45;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 0.55; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .couple-names {
+      font-size: clamp(1.9rem, 7vw, 3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 26px;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .time-box {
+      background: rgba(7, 11, 26, 0.55);
+      border: 1px solid rgba(245, 208, 118, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-val {
+      font-size: clamp(1.5rem, 6vw, 2.3rem);
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #121212;
+      box-shadow: 0 6px 20px rgba(245, 208, 118, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(244, 164, 184, 0.18);
+      color: var(--rose);
+      border: 1px solid rgba(244, 164, 184, 0.45);
+    }
+
+    /* Wishes & Memories */
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wish-form input {
+      flex: 1;
+      background: rgba(7, 11, 26, 0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .wish-form input:focus {
+      border-color: var(--gold);
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .wish-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+
+    .wish-item .delete-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 1rem;
+    }
+
+    /* Midnight Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 26, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-box {
+      background: linear-gradient(160deg, rgba(27, 34, 71, 0.95), rgba(10, 14, 30, 0.95));
+      border: 1px solid var(--gold);
+      border-radius: 26px;
+      padding: 36px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(245, 208, 118, 0.25);
+    }
+
+    .overlay-box h2 {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .overlay-box p {
+      color: var(--text);
+      margin-bottom: 22px;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 480px) {
+      .countdown-grid {
+        gap: 6px;
+      }
+      .wish-form {
+        flex-direction: column;
+      }
+      .wish-form button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <div class="badge">✨ Celebrating 2027 Together</div>
+
+    <h1 class="couple-names">
+      <span id="name2">My beautiful Fatoom</span>
+    </h1>
+    <p class="subtitle">
+      Here's to every laugh we shared in 2026 and every unforgettable moment waiting for us in 2027.
+    </p>
+
+    <!-- Countdown Card -->
+    <section class="card">
+      <div class="section-title">Countdown to 2027</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-val" id="days">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="hours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="minutes">00</div>
+          <div class="time-label">Mins</div>
+        </div>
+        <div class="time-box">
+          <div class="time-val" id="seconds">00</div>
+          <div class="time-label">Secs</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="burst-btn">🎉 Throw Confetti</button>
+        <button class="btn-secondary" id="preview-btn">🥂 Test Midnight Celebration</button>
+      </div>
+    </section>
+
+    <!-- Memories & Wishes Card -->
+    <section class="card">
+      <div class="section-title">2026 Memories &amp; 2027 Wishes</div>
+      <form class="wish-form" id="wish-form">
+        <input type="text" id="wish-input" placeholder="Add a favorite memory or wish for us..." required />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <div class="wish-list" id="wish-list"></div>
+    </section>
+  </main>
+
+  <!-- Midnight Celebration Overlay -->
+  <div class="overlay" id="midnight-overlay">
+    <div class="overlay-box">
+      <h2>Happy New Year 2027! 🥂</h2>
+      <p id="overlay-msg">
+        To my favorite person in the world — thank you for making 2026 magical. I can't wait to spend 2027 and forever with you. ❤️
+      </p>
+      <button class="btn-primary" id="close-overlay">More Confetti &amp; Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Countdown to Jan 1, 2027 ----------
+    const targetDate = new Date("January 1, 2027 00:00:00").getTime();
+    let celebrated = false;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        if (!celebrated) {
+          celebrated = true;
+          triggerMidnightCelebration();
+        }
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ---------- Confetti Engine (HTML5 Canvas) ----------
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationId = null;
+
+    const colors = ["#f5d076", "#f4a4b8", "#ffffff", "#ffdf8e", "#ffd1dc", "#c99733"];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnConfetti(count = 120, originX = canvas.width / 2, originY = canvas.height * 0.35) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 9 + 3;
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.18 + Math.random() * 0.08,
+          opacity: 1,
+          shape: Math.random() > 0.3 ? "rect" : "circle"
+        });
+      }
+      if (!animationId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.opacity -= 0.008;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(p.opacity, 0);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === "rect") {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        if (p.opacity <= 0 || p.y > canvas.height + 40) {
+          particles.splice(idx, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        animationId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function triggerMidnightCelebration() {
+      document.getElementById("midnight-overlay").classList.add("show");
+      spawnConfetti(140, canvas.width * 0.25, canvas.height * 0.4);
+      spawnConfetti(140, canvas.width * 0.75, canvas.height * 0.4);
+      setTimeout(() => spawnConfetti(180, canvas.width * 0.5, canvas.height * 0.25), 400);
+    }
+
+    document.getElementById("burst-btn").addEventListener("click", () => {
+      spawnConfetti(130);
+    });
+
+    document.getElementById("preview-btn").addEventListener("click", triggerMidnightCelebration);
+
+    document.getElementById("close-overlay").addEventListener("click", () => {
+      document.getElementById("midnight-overlay").classList.remove("show");
+      spawnConfetti(100);
+    });
+
+    // Gentle welcome burst on load
+    window.addEventListener("load", () => {
+      setTimeout(() => spawnConfetti(70), 300);
+    });
+
+    // ---------- Persistent Memories & Wishes ----------
+    const defaultWishes = [
+      "💍 Counting down every day to our forever.",
+      "✨ More late-night talks, travel adventures, and laughter in 2027."
+    ];
+
+    let wishes = JSON.parse(localStorage.getItem("ny_wishes") || "null") || defaultWishes;
+    const wishListEl = document.getElementById("wish-list");
+    const wishForm = document.getElementById("wish-form");
+    const wishInput = document.getElementById("wish-input");
+
+    function renderWishes() {
+      wishListEl.innerHTML = "";
+      wishes.forEach((text, index) => {
+        const div = document.createElement("div");
+        div.className = "wish-item";
+        div.innerHTML = `<span>${escapeHtml(text)}</span><button class="delete-btn" aria-label="Delete">✕</button>`;
+        div.querySelector(".delete-btn").addEventListener("click", () => {
+          wishes.splice(index, 1);
+          saveAndRender();
+        });
+        wishListEl.appendChild(div);
+      });
+    }
+
+    function saveAndRender() {
+      localStorage.setItem("ny_wishes", JSON.stringify(wishes));
+      renderWishes();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[c]));
+    }
+
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = wishInput.value.trim();
+      if (!val) return;
+      wishes.unshift(val);
+      wishInput.value = "";
+      saveAndRender();
+      spawnConfetti(45);
+    });
+
+    renderWishes();
+  </script>
+</body>
+</html>
